@@ -34,21 +34,15 @@ export function parseAppConfig(
   };
 }
 
-// Public Supabase client settings are safe to embed in a distributed app.
-// Row-level security (RLS) is the authorization boundary. Never use a
-// service_role or secret key in this file. Environment variables override
-// these defaults when provided.
-const PUBLIC_SUPABASE_DEFAULTS = {
-  EXPO_PUBLIC_SUPABASE_URL: "https://nazpagmkoayxpuiqdsov.supabase.co",
-  EXPO_PUBLIC_SUPABASE_ANON_KEY: "sb_publishable_63ixPRrgmnghFgjEhzMQdQ_NWxvn4jG",
-} satisfies Record<string, string>;
-
+// Never ship a default project URL or key. A missing local .env must fail
+// closed instead of silently connecting a development build to production.
+// Only a public publishable/anon key belongs in the client; RLS is the
+// authorization boundary. Service-role and secret keys are server-only.
 let cached: AppConfig | undefined;
 
-// Memoized so importing this module never throws at import time (tests can
-// call parseAppConfig directly with a controlled env).
+// Memoized so importing this module does not throw until the client is used.
 export function getAppConfig(): AppConfig {
-  cached ??= parseAppConfig({ ...PUBLIC_SUPABASE_DEFAULTS, ...(process.env as Record<string, string | undefined>) });
+  cached ??= parseAppConfig(process.env as Record<string, string | undefined>);
   return cached;
 }
 

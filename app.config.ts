@@ -16,28 +16,20 @@ const config: ExpoConfig = {
     [
       "expo-image-picker",
       {
-        photosPermission: "Allow FamilyCare to add photos to your private family memory vault.",
+        photosPermission: "Allow FamilyCare to attach photos to private Family Council posts.",
         cameraPermission: false,
         microphonePermission: false,
-      },
-    ],
-    [
-      "expo-audio",
-      {
-        microphonePermission: "Allow FamilyCare to record private family voice memories.",
-        enableBackgroundRecording: false,
-        enableBackgroundPlayback: false,
       },
     ],
   ],
   ios: {
     bundleIdentifier: "com.familycareos.app",
-    buildNumber: "3",
+    buildNumber: "4",
     supportsTablet: true,
   },
   android: {
     package: "com.familycareos.app",
-    versionCode: 3,
+    versionCode: 4,
     adaptiveIcon: {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundImage: "./assets/android-icon-background.png",
