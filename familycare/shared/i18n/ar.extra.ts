@@ -24,7 +24,7 @@ export const arExtra: Partial<Dictionary> = {
   "auth.signOut": "تسجيل الخروج",
   "auth.signedInAs": "مسجّل الدخول باسم",
   "auth.error.invalidEmail": "يرجى إدخال بريد إلكتروني صحيح.",
-  "auth.error.passwordLength": "يجب ألا تقل كلمة المرور عن 8 أحرف.",
+  "auth.error.passwordLength": "يجب ألا تقل كلمة المرور عن 12 حرفًا.",
   "auth.error.passwordMatch": "كلمتا المرور غير متطابقتين.",
   "auth.error.required": "هذا الحقل مطلوب.",
   "auth.error.invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",

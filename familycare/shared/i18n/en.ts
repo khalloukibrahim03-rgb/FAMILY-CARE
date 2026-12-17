@@ -42,7 +42,7 @@ export const en = {
   "auth.signedInAs": "Signed in as",
 
   "auth.error.invalidEmail": "Please enter a valid email address.",
-  "auth.error.passwordLength": "Password must be at least 8 characters.",
+  "auth.error.passwordLength": "Password must be at least 12 characters.",
   "auth.error.passwordMatch": "Passwords do not match.",
   "auth.error.required": "This field is required.",
   "auth.error.invalidCredentials": "Incorrect email or password.",

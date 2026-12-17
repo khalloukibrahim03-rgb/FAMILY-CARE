@@ -37,6 +37,7 @@ describe("i18n", () => {
   it("returns canonical English strings", () => {
     expect(t("auth.signIn")).toBe("Sign in");
     expect(t("parent.checkIn")).toBe("I'M OK ❤️");
+    expect(t("auth.error.passwordLength")).toBe("Password must be at least 12 characters.");
   });
 
   it("switches locale and uses provided translations", async () => {

@@ -24,7 +24,7 @@ export const frExtra: Partial<Dictionary> = {
   "auth.signOut": "Se déconnecter",
   "auth.signedInAs": "Connecté en tant que",
   "auth.error.invalidEmail": "Veuillez saisir une adresse e-mail valide.",
-  "auth.error.passwordLength": "Le mot de passe doit contenir au moins 8 caractères.",
+  "auth.error.passwordLength": "Le mot de passe doit contenir au moins 12 caractères.",
   "auth.error.passwordMatch": "Les mots de passe ne correspondent pas.",
   "auth.error.required": "Ce champ est obligatoire.",
   "auth.error.invalidCredentials": "E-mail ou mot de passe incorrect.",
