@@ -7,9 +7,11 @@ project_id = "familycare"
 [auth]
 site_url = "familycare://auth/callback"
 additional_redirect_urls = ["familycare://auth/callback", "familycare://reset-password"]
+minimum_password_length = 12
+password_requirements = "lower_upper_letters_digits"
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = true
 
 [auth.email.template.invite]

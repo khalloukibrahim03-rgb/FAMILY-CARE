@@ -7,6 +7,7 @@ export const arStrings: Partial<Dictionary> = {
   ...arExtra,
   "app.name": "FamilyCare",
   "feedback.title": "صوتك مهم ❤️",
+  "auth.error.passwordStrength": "استخدم 12 حرفًا على الأقل بحروف كبيرة وصغيرة ورقم",
   "onboarding.stepProgress": "الخطوة {step} من {total}",
   "settings.familySwitcherTitle": "عائلاتك",
   "settings.familySwitcherHint": "اختر مساحة العائلة التي تريد عرضها.",

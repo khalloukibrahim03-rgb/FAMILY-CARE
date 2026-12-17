@@ -34,9 +34,10 @@ dist/
 expo-env.d.ts
 node_modules/
 npm-debug.*
-scripts/
 skills/
 web-build/
 yarn-debug.*
 yarn-error.*
 download/
+supabase/.branches/
+supabase/.temp/

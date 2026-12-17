@@ -10,8 +10,11 @@ export const emailSchema = z
 
 export const passwordSchema = z
   .string()
-  .min(8, "auth.error.passwordLength")
-  .max(72, "auth.error.passwordLength");
+  .min(12, "auth.error.passwordLength")
+  .max(72, "auth.error.passwordLength")
+  .regex(/[a-z]/, "auth.error.passwordStrength")
+  .regex(/[A-Z]/, "auth.error.passwordStrength")
+  .regex(/[0-9]/, "auth.error.passwordStrength");
 
 export const signInSchema = z.object({
   email: emailSchema,

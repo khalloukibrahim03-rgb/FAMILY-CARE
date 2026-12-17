@@ -4,6 +4,7 @@
 export const en = {
   "app.name": "FamilyCare",
   "feedback.title": "Your voice matters ❤️",
+  "auth.error.passwordStrength": "Use at least 12 characters with uppercase, lowercase, and a number",
 
   "common.continue": "Continue",
   "common.cancel": "Cancel",

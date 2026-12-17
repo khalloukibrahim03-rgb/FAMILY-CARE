@@ -4,20 +4,29 @@ describe("signUpSchema", () => {
   const valid = {
     fullName: "Amal Family",
     email: "amal@example.com",
-    password: "safe-password-1",
-    confirmPassword: "safe-password-1",
+    password: "Safe-password-1",
+    confirmPassword: "Safe-password-1",
   };
 
   it("accepts valid input", () => {
     expect(signUpSchema.safeParse(valid).success).toBe(true);
   });
 
-  it("rejects passwords shorter than 8 characters", () => {
+  it("rejects passwords shorter than 12 characters", () => {
     const bad = { ...valid, password: "short", confirmPassword: "short" };
     const result = signUpSchema.safeParse(bad);
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues.some((i) => i.message === "auth.error.passwordLength")).toBe(true);
+    }
+  });
+
+  it("rejects passwords without mixed case and a number", () => {
+    const bad = { ...valid, password: "lowercaseonly", confirmPassword: "lowercaseonly" };
+    const result = signUpSchema.safeParse(bad);
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.some((i) => i.message === "auth.error.passwordStrength")).toBe(true);
     }
   });
 

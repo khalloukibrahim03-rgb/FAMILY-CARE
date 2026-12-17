@@ -6,6 +6,7 @@ export const frStrings: Partial<Dictionary> = {
   ...frExtra,
   "app.name": "FamilyCare",
   "feedback.title": "VOTRE VOIX COMPTE ❤️",
+  "auth.error.passwordStrength": "Utilisez au moins 12 caractères avec majuscules, minuscules et chiffres",
   "onboarding.stepProgress": "Étape {step} sur {total}",
   "settings.familySwitcherTitle": "Vos familles",
   "settings.familySwitcherHint": "Choisissez l’espace familial à afficher.",

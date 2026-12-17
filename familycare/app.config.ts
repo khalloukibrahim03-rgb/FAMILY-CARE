@@ -40,6 +40,11 @@ const config: ExpoConfig = {
     bundler: "metro",
     favicon: "./assets/favicon.png",
   },
+  extra: {
+    eas: {
+      projectId: process.env.EAS_PROJECT_ID,
+    },
+  },
 };
 
 export default config;
