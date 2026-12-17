@@ -1,0 +1,28 @@
+name: database-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "familycare/supabase/**"
+      - ".github/workflows/database-tests.yml"
+      - "familycare/scripts/**"
+  workflow_dispatch:
+
+jobs:
+  pgtap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: familycare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - name: Start isolated local Supabase
+        run: supabase start -x edge-runtime,imgproxy,logflare,vector,studio,mailpit
+      - name: Apply migrations and run pgTAP
+        run: supabase test db
