@@ -1,0 +1,44 @@
+# EAS upload exclusions.
+# A custom .easignore takes precedence over .gitignore.
+
+# Git metadata and local tooling
+.git/
+.github/
+.expo/
+.ssh/
+.kotlin/
+__pycache__/
+node_modules/
+dist/
+web-build/
+download/
+scripts/
+skills/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.key
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*service-account*.json
+*service_role*
+*service-role*
+*private-key*
+*credentials*.json
+
+# Generated native projects and local build artifacts
+/android/
+/ios/
+*.tsbuildinfo
+*.orig.*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+.Metro-health-check*
+.metro-health-check*

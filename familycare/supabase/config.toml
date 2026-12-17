@@ -1,0 +1,21 @@
+# Supabase project configuration for FamilyCare.
+# Local dev stack requires Docker (unavailable in this sandbox); hosted
+# projects are managed via `supabase link` + `supabase db push`.
+
+project_id = "familycare"
+
+[auth]
+site_url = "familycare://auth/callback"
+additional_redirect_urls = ["familycare://auth/callback", "familycare://reset-password"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.email.template.invite]
+subject = "You are invited to your family home on FamilyCare"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "Reset your FamilyCare password"
+content_path = "./supabase/templates/recovery.html"
