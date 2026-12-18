@@ -16,7 +16,13 @@
 - Auth settings to configure in the dashboard: leaked-password protection, Site URL and Redirect URLs (`familycare://auth/callback`, `familycare://reset-password`), and a custom SMTP server (email confirmation is required).
 
 ## Builds
-`eas init` once (creates the EAS project and links `extra.eas.projectId`), then `eas build -p android --profile preview` / `production`. `node scripts/check-release-config.mjs --strict` also requires the legal URLs and support email in the environment.
+`eas init` once to create the EAS project, then configure `EAS_PROJECT_ID` in the build environment and `eas build -p android --profile preview` / `production`. The Android `production` profile creates an AAB; public Play submission is configured on the `production` track.
+
+The root `.github/workflows/` directory is the only active workflow location because the repository root is not the Expo app root. All app commands run from `familycare/`; do not add duplicate workflows under `familycare/.github/`.
+
+The manually dispatched **Production release gate** requires `confirm_production_deploy=true` before it can change hosted Supabase configuration, apply database migrations, or deploy Edge Functions. Before those changes it runs type checks, tests, and strict release validation. Configure these GitHub Actions secrets first: `SUPABASE_PROJECT_REF`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `EAS_PROJECT_ID`, `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL`, and `EXPO_PUBLIC_SUPPORT_EMAIL`. Do not put secret values in `.env.example` or commit them.
+
+That workflow only updates the hosted backend; it does not build or submit an app-store release. Store builds and submission still require a separately approved EAS build/release process and real-device validation.
 
 ## Brand assets
 `assets/` icons were generated from a low-resolution board image; replace them with the original logo files before a store release (see `docs/BRAND.md`).

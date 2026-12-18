@@ -20,12 +20,21 @@ jobs:
           cache: npm
           cache-dependency-path: familycare/package-lock.json
       - run: npm ci
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - name: Validate Supabase configuration
+        run: supabase config validate
       - name: Validate release configuration
         run: node scripts/check-release-config.mjs
       - name: Typecheck
         run: npm run typecheck
       - name: Unit tests
         run: npm test -- --ci
+      - name: Android native config smoke test
+        run: npx expo prebuild --platform android --no-install
       - name: Web export smoke test
         env:
           EXPO_PUBLIC_SUPABASE_URL: https://example.supabase.co
